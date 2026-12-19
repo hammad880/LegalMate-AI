@@ -64,8 +64,9 @@ $RECYCLE.BIN/
 *.sublime-project
 *.sublime-workspace
 
-# Audit / Temp files
+# Audit / Temp / Local Credentials files
 audit-frontend.json
+credentials.txt
 *.tmp
 *.bak
 

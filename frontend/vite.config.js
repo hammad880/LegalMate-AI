@@ -32,12 +32,12 @@ export default defineConfig({
     } : {}),
     proxy: {
       '/api': {
-        target: 'http://localhost:9000', // Backend unified server
+        target: 'http://localhost:9001', // Backend unified server
         changeOrigin: true,
         secure: false,
       },
       '/ai': {
-        target: 'http://localhost:9000', // AI is now part of the main backend
+        target: 'http://localhost:9001', // AI is now part of the main backend
         changeOrigin: true,
         secure: false,
       },
