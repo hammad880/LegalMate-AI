@@ -21,6 +21,7 @@
 - [Prerequisites](#-prerequisites)
 - [Local Development Setup](#-local-development-setup)
 - [Environment Variables Guide](#-environment-variables-guide)
+- [REST API Documentation](#-rest-api-documentation)
 - [Deployment Guide](#-deployment-guide)
   - [Backend Deployment (Render)](#1-backend-deployment-render-web-service)
   - [Frontend Deployment (Vercel)](#2-frontend-deployment-vercel)
@@ -198,13 +199,42 @@ cd frontend && npm run dev
 | `EMAIL_USER` | Optional | SMTP username / Gmail address | `legalmate.services@gmail.com` |
 | `EMAIL_PASS` | Optional | SMTP password / Gmail app password | `xxxx xxxx xxxx xxxx` |
 | `ADMIN_EMAIL` | Optional | Default Superadmin Email seeded on first run | `legalmate.services@gmail.com` |
-| `ADMIN_PASSWORD` | Optional | Default Superadmin Password seeded on first run | `Legal@12` |
+| `ADMIN_PASSWORD` | Optional | Default Superadmin Password seeded on first run | `<set-a-strong-password>` |
 
 ### Frontend Environment Variables (`frontend/.env`)
 
 | Variable | Required | Description | Example / Default |
 | :--- | :--- | :--- | :--- |
 | `VITE_API_URL` | **Yes** | Backend REST API endpoint | `https://your-backend.onrender.com/api` |
+
+---
+
+## 📡 REST API Documentation
+
+All API endpoints are mounted under `/api` in `backend/server.js`.
+
+| Base Path | Auth / Role | Purpose |
+| :--- | :--- | :--- |
+| `/api/health` | Public | Server uptime, timestamp & MongoDB connection state |
+| `/api/public` | Public | Public platform stats (`GET /stats`) |
+| `/api/auth` | Public / Auth | Registration, login, profile, password change/reset, heartbeat, availability toggle |
+| `/api/lawyers` | Public / Lawyer | Search verified lawyers, view profile, availability slots & reviews |
+| `/api/appointments` | Client / Lawyer / Admin | Book (`video`/`chat`), list, confirm/reject, cancel, reschedule, refund requests & feedback |
+| `/api/ai` | Auth (rate-limited) | RAG legal assistant chat (`POST /chat`), sessions & chat history |
+| `/api/chat` | Auth | 1-to-1 & group messaging, file attachments, read receipts |
+| `/api/video-recordings` | Auth / Admin | Start, upload, chat log & end call recordings |
+| `/api/feedback` | Client / Public | Submit & retrieve lawyer ratings/reviews |
+| `/api/documents` | Lawyer / Admin | Upload, view, delete & moderate verification documents |
+| `/api/wallet` | Auth | Wallet transaction history (`GET /transactions`) |
+| `/api/payment-methods` | Public / Admin | Configure JazzCash, EasyPaisa, NayaPay & Bank methods |
+| `/api/buy-balance` | Auth / Admin | Client PKR top-up requests with payment proof upload & approval workflow |
+| `/api/lawyer-payout-profiles` | Lawyer / Admin | Configure & approve lawyer payout accounts |
+| `/api/lawyer-withdraw` | Lawyer / Client / Admin | Withdrawal requests, disbursement proofs & receipt confirmation |
+| `/api/payout-policy` | Admin | Configure payout policy & view policy history |
+| `/api/services`, `/api/blogs`, `/api/faqs`, `/api/pages` | Public / Admin | Dynamic CMS content management |
+| `/api/contact` | Public / Admin | Contact inquiry submissions & email replies |
+| `/api/admin` | Admin | Telemetry, user management, lawyer verification, moderation, commission, audit logs, CSV export |
+| `/api/admin/notifications` | Admin | Notification feed & unread counters |
 
 ---
 
